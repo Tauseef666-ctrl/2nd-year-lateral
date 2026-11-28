@@ -56,6 +56,22 @@ export const MATH1_NOTES: ChapterNote[] = [
         ],
       },
       {
+        h: 'Workshop practice · Folding a cable trough',
+        items: [
+          '**1. Choose the fold height.** A workshop bends both long edges of a 240 mm wide sheet upwards through 90° to form an open rectangular cable trough. Both sides have height x mm. Ignore sheet thickness and bend allowance. Which fold height gives the greatest cross-sectional area? Find the base width and the area.',
+          '**2. Set a workshop tolerance.** Both folds are still equal, but their height may differ from the best value by h mm in either direction. Will an error of up to 5 mm keep at least 99% of the maximum area? What is the largest symmetric tolerance that will?',
+        ],
+      },
+      {
+        h: 'Worked solutions · Cable trough',
+        items: [
+          '**1. Model the section.** The two sides use 2x mm of the sheet, leaving a base of 240 − 2x mm. A usable section needs 0 < x < 120. Its area is A(x) = x(240 − 2x) = 240x − 2x², in mm².',
+          'Differentiate to get A′(x) = 240 − 4x. Setting A′(x) = 0 gives x = 60 mm. The derivative is positive below 60 and negative above 60 on the allowed interval, so this is the unique maximum. The base is 120 mm and the area is 60 × 120 = 7,200 mm².',
+          '**2. Check the tolerance.** Substituting x = 60 + h gives A(60 + h) = (60 + h)(120 − 2h) = 7,200 − 2h². At h = ±5 the area is 7,150 mm². This exceeds 0.99 × 7,200 = 7,128 mm², and every smaller error loses less area.',
+          'For at least 7,128 mm², the loss must satisfy 2h² ≤ 72. Hence h² ≤ 36 and −6 ≤ h ≤ 6. The largest symmetric tolerance is ±6 mm; at either limit the trough retains exactly 99% of its maximum area.',
+        ],
+      },
+      {
         h: 'Exam Focus',
         items: [
           'Differentiate from first principles sinx (or x²).',
