@@ -1,17 +1,21 @@
 name: Telegram inbox
 
-# TODO 1.11 — students DM paper PDFs to @Cse_hub_bot; this workflow polls the
-# bot every 30 min, validates captions against the subject index, downloads
-# the PDF (≤ 8 MB, ADR-3), appends a `verified: false` entry to the papers
-# data, and pushes. The digest workflow is then dispatched so the channel
-# announces the new content automatically.
+# TODO 1.11 - students DM paper PDFs/photos to @Cse_hub_bot; this workflow
+# polls the bot every 10 min, validates captions against the subject index,
+# downloads the file (<= 8 MB, ADR-3), appends a `verified: false` entry to the
+# papers data, and pushes. The digest workflow is then dispatched so the
+# channel announces the new content automatically.
+#
+# The offset + held uploads live in scripts/telegram-inbox-state.json and are
+# committed with the papers: a failed push can never acknowledge an upload
+# that did not land. Photos without a caption are held for 24 h while the bot
+# asks the sender for one - no upload is silently dropped.
 #
 # Uses the same TELEGRAM_BOT_TOKEN secret as telegram.yml.
-# Offset state persists via the Actions cache (rolling key — see below).
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,15 +34,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # Scheduled runs can start hours late; always work from the latest
+          # main so the committed offset cannot overwrite a newer one.
+          ref: main
           fetch-depth: 0
-
-      - name: Restore inbox offset
-        uses: actions/cache@v4
-        with:
-          path: scripts/.tg-inbox-offset.json
-          key: tg-inbox-${{ github.run_id }}
-          restore-keys: |
-            tg-inbox-
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -48,7 +47,10 @@ jobs:
       - name: Build subject index
         run: node scripts/build-subject-index.mjs
 
-      - name: Install img2pdf (photo → PDF conversion)
+      - name: Test caption parser
+        run: node scripts/test-caption.mjs
+
+      - name: Install img2pdf (photo -> PDF conversion)
         run: pip install --quiet img2pdf
 
       - name: Poll inbox
@@ -59,21 +61,30 @@ jobs:
       - name: Commit & push landed papers
         id: commit
         run: |
+          set -euo pipefail
           if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes — nothing to commit"
+            echo "No changes - nothing to commit"
             echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "papers=false" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          if [ -n "$(git status --porcelain -- public/papers src/data/papers)" ]; then
+            message="chore(papers): bot inbox update"
+            echo "papers=true" >> "$GITHUB_OUTPUT"
+          else
+            message="chore(inbox): sync telegram offset"
+            echo "papers=false" >> "$GITHUB_OUTPUT"
           fi
           git config user.name "bteup-inbox-bot"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase origin main
           git add -A
-          git commit -m "chore(papers): bot inbox update"
+          git commit -m "$message"
+          git pull --rebase origin main
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Announce in channel
-        if: steps.commit.outputs.pushed == 'true'
+        if: steps.commit.outputs.papers == 'true'
         run: gh workflow run telegram.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}

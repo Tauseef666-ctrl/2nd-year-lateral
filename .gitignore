@@ -15,8 +15,7 @@ dist
 dist-ssr
 *.local
 
-# Bot inbox runtime state (persisted via the Actions cache, not the repo)
-scripts/.tg-inbox-offset.json
+# Bot inbox generated subject index (rebuilt in CI, never committed)
 scripts/generated/
 
 # Editor directories and files

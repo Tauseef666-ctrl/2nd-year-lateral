@@ -34,6 +34,7 @@
     "prebuild": "node scripts/build-updates.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test:caption": "node scripts/build-subject-index.mjs && node scripts/test-caption.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
