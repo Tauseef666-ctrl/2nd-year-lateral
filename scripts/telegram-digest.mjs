@@ -28,8 +28,9 @@ import {
 // Vite, rejected by native Node ESM resolution → the workflow would crash).
 import { PAPERS_2023 } from '../src/data/papers/2023.ts';
 import { PAPERS_2024 } from '../src/data/papers/2024.ts';
+import { PAPERS_2026 } from '../src/data/papers/2026.ts';
 
-const PAPERS = [...PAPERS_2024, ...PAPERS_2023];
+const PAPERS = [...PAPERS_2026, ...PAPERS_2024, ...PAPERS_2023];
 const PAPERS_VERIFIED_COUNT = PAPERS.filter((p) => p.verified).length;
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
