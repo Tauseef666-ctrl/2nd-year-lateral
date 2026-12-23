@@ -2,10 +2,15 @@
 
 # BTEUP CSE Learning Hub
 
-**Your BTEUP CSE study library** — the complete lateral-entry diploma syllabus for Computer
-Science (Foundation + Semesters 3–6), paired with click-to-play YouTube videos, verified
-one-shots, full-course playlists, chapter notes with **PDF export for every chapter**,
-practical labs and a college assignments hub.
+**BTEUP CSE lateral-entry study hub** — the official Foundation + Semesters 3–6 diploma syllabus
+mapped to verified videos, chapter notes with PDF export, practicals, previous-year papers,
+quizzes and an exam desk.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-2nd--year--lateral.vercel.app-14b8a6?style=for-the-badge)](https://2nd-year-lateral.vercel.app/)
+[![Run locally](https://img.shields.io/badge/Run_locally-npm_install_%26_npm_run_dev-0f172a?style=for-the-badge)](#60-second-quickstart)
+[![Report bug](https://img.shields.io/badge/Report_bug-open_an_issue-e11d48?style=for-the-badge)](https://github.com/Tauseef666-ctrl/2nd-year-lateral/issues/new?template=bug_report.md)
+
+<img src="docs/screenshots/papers.png" alt="Previous year papers page — filter by semester, subject and year, preview inline and download" width="820" />
 
 _Made for the 2026–2027 lateral batch. Built and maintained by
 [tauseefbrh11](mailto:tauseefbrh11@gmail.com)._
@@ -17,7 +22,7 @@ _Made for the 2026–2027 lateral batch. Built and maintained by
 [![Links](https://img.shields.io/badge/video_links-oEmbed_verified-14b8a6)](#data-integrity)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Features](#features) · [Screenshots](#screenshots) · [Curation policy](#curation-policy) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Data integrity](#data-integrity) · [Contributing](#contributing) · [License](#license)
+[Features](#features) · [Who it's for](#who-its-for) · [Quickstart](#60-second-quickstart) · [Screenshots](#screenshots) · [Curation policy](#curation-policy) · [Roadmap](#roadmap) · [Project structure](#project-structure) · [Data integrity](#data-integrity) · [Contributing](#contributing) · [License](#license)
 
 </div>
 
@@ -27,6 +32,15 @@ This is a study companion built on the official BTEUP (Board of Technical Educat
 Pradesh) diploma syllabus for Computer Science — branch code **389**, session **2026–27**. It
 covers the **Foundation year** plus **Semesters 3 to 6**, mapping every official module and
 topic to curated learning material so you can stop hunting for resources and focus on studying.
+
+## Who it's for
+
+- **BTEUP Diploma CSE lateral-entry students** (branch code 389, 2026–27 batch) studying the
+  Foundation year and Semesters 3–6.
+- **Classmates with old question papers or notes** — the papers bank grows from submissions via
+  the [issue template](https://github.com/Tauseef666-ctrl/2nd-year-lateral/issues/new?template=paper-submission.yml).
+- **Student contributors** who want to verify links, write notes or add MCQs — see
+  [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md).
 
 ## Screenshots
 
@@ -127,13 +141,21 @@ will be removed promptly, no questions asked. Storage follows ADR-3: small PDFs 
 | `/college-assignments` | Assignments reference |
 | `/search` | Global search (`/` or `Ctrl/Cmd + K` from anywhere) |
 
-## Getting started
+## 60-second quickstart
 
-Requires [Node.js](https://nodejs.org/) ≥ 18.
+Requires [Node.js](https://nodejs.org/) ≥ 18. Or skip setup and open the
+[live demo](https://2nd-year-lateral.vercel.app/).
 
 ```sh
+git clone https://github.com/Tauseef666-ctrl/2nd-year-lateral.git
+cd 2nd-year-lateral
 npm install
-npm run dev        # start the dev server
+npm run dev        # open http://localhost:5173
+```
+
+Other scripts:
+
+```sh
 npm run build      # type-check (tsc -b) + production build
 npm run preview    # preview the production build
 npm run lint       # oxlint static analysis
@@ -171,14 +193,30 @@ src/
 - **Syllabus** — curriculum data mirrors the official BTEUP scheme; where guidance differs
   from the official requirement this is labelled explicitly in the UI.
 
+## Roadmap
+
+- **Shipped** — official Foundation + Sem 3–6 syllabus, click-to-play videos and verified
+  one-shots, chapter notes with PDF export, practicals, MCQ quizzes, previous-year papers bank,
+  exam desk and the Telegram paper inbox.
+- **Next** — paper text search and "most asked" questions, viva bank, per-route SEO/prerender,
+  and an offline-capable PWA shell. The full phased plan lives in [TODO.md](TODO.md).
+
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue for
 discussions or bug reports (especially dead video links — YouTube moves fast), and keep pull
-requests focused and well-described.
+requests focused and well-described. New here? Pick a starter task from
+[docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md).
+
+## If this helped
+
+If this saved you some hunting, a ⭐ on [GitHub](https://github.com/Tauseef666-ctrl/2nd-year-lateral)
+helps other BTEUP students find it. Share it with your batch.
 
 ## Contact & License
 
 Maintainer: **tauseefbrh11** · [tauseefbrh11@gmail.com](mailto:tauseefbrh11@gmail.com)
+
+Repo social preview: upload `docs/social-preview.png` (1280×640) in GitHub → Settings → Social preview.
 
 [MIT](LICENSE) © 2026 tauseefbrh11
